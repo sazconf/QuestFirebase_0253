@@ -22,10 +22,12 @@ import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.questfirebase0253.R
 import com.example.questfirebase0253.modeldata.DetailSiswa
 import com.example.questfirebase0253.modeldata.UIStateSiswa
+import com.example.questfirebase0253.ui.theme.QuestFirebase0253Theme
 import com.example.questfirebase0253.view.route.DestinasiEntry
 import com.example.questfirebase0253.viewmodel.EntryViewModel
 import com.example.questfirebase0253.viewmodel.PenyediaViewModel
@@ -141,6 +143,25 @@ fun FormTambahSiswa(
         HorizontalDivider(
             thickness = dimensionResource(R.dimen.padding_small),
             modifier = Modifier.padding(bottom = dimensionResource(R.dimen.padding_medium))
+        )
+    }
+}
+
+@Preview(showBackground = true)
+@Composable
+private fun EntrySiswaBodyPreview() {
+    QuestFirebase0253Theme {
+        EntrySiswaBody(
+            uiStateSiswa = UIStateSiswa(
+                detailSiswa = DetailSiswa(
+                    nama = "Sazzad",
+                    alamat = "Jogja",
+                    telpon = "01234546789"
+                ),
+                isEntryValid = true
+            ),
+            onSiswaValueChange = {},
+            onSaveClick = {}
         )
     }
 }
