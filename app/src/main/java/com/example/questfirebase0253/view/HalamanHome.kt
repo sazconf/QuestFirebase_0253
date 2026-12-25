@@ -32,10 +32,12 @@ import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.questfirebase0253.R
 import com.example.questfirebase0253.modeldata.Siswa
+import com.example.questfirebase0253.ui.theme.QuestFirebase0253Theme
 import com.example.questfirebase0253.view.route.DestinasiHome
 import com.example.questfirebase0253.viewmodel.HomeViewModel
 import com.example.questfirebase0253.viewmodel.PenyediaViewModel
@@ -194,5 +196,28 @@ fun ItemSiswa(
                 style = MaterialTheme.typography.titleMedium
             )
         }
+    }
+}
+
+@Preview(showBackground = true)
+@Composable
+private fun ItemSiswaPreview() {
+    QuestFirebase0253Theme {
+        ItemSiswa(
+            siswa = Siswa(
+                id = 1L,
+                nama = "Sazzad",
+                alamat = "Jogja",
+                telpon = "01234546789"
+            )
+        )
+    }
+}
+
+@Preview(showBackground = true)
+@Composable
+private fun ErrorScreenPreview() {
+    QuestFirebase0253Theme {
+        ErrorScreen(retryAction = {})
     }
 }
