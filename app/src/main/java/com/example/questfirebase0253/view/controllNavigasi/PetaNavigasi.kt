@@ -62,7 +62,7 @@ fun HostNavigasi(
         composable(
             route = DestinasiEdit.routeWithArgs,
             arguments = listOf(navArgument(DestinasiEdit.itemIdArg) {
-                type = NavType.IntType
+                type = NavType.StringType
             })
         ) {
             EditSiswaScreen(
