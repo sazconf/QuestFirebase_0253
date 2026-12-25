@@ -11,7 +11,7 @@ import com.example.questfirebase0253.modeldata.UIStateSiswa
 import com.example.questfirebase0253.modeldata.toDataSiswa
 import com.example.questfirebase0253.modeldata.toUiStateSiswa
 import com.example.questfirebase0253.repositori.RepositorySiswa
-import com.example.questfirebase0253.view.route.DestinasiEdit
+import com.example.questfirebase0253.view.route.DestinasiDetail
 import kotlinx.coroutines.launch
 
 class EditViewModel(
@@ -23,7 +23,8 @@ class EditViewModel(
         private set
 
     private val idSiswa: Long =
-        checkNotNull(savedStateHandle.get<Int>(DestinasiEdit.itemIdArg)).toLong()
+        savedStateHandle.get<String>(DestinasiDetail.itemIdArg)?.toLong()
+            ?: error("idSiswa tidak ditemukan di SavedStateHandle")
 
     init {
         viewModelScope.launch {
