@@ -32,9 +32,11 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.questfirebase0253.R
 import com.example.questfirebase0253.modeldata.Siswa
+import com.example.questfirebase0253.ui.theme.QuestFirebase0253Theme
 import com.example.questfirebase0253.view.route.DestinasiDetail
 import com.example.questfirebase0253.viewmodel.DetailViewModel
 import com.example.questfirebase0253.viewmodel.PenyediaViewModel
@@ -123,6 +125,7 @@ private fun BodyDetailDataSiswa(
 
         OutlinedButton(
             onClick = { deleteConfirmationRequired = true },
+            enabled = statusUIDetail is StatusUIDetail.Success && statusUIDetail.satusiswa != null,
             shape = MaterialTheme.shapes.small,
             modifier = Modifier.fillMaxWidth()
         ) {
@@ -219,4 +222,19 @@ private fun DeleteConfirmationDialog(
             }
         }
     )
+}
+
+@Preview(showBackground = true)
+@Composable
+private fun DetailDataSiswaPreview() {
+    QuestFirebase0253Theme {
+        DetailDataSiswa(
+            siswa = Siswa(
+                id = 1L,
+                nama = "Sazzad",
+                alamat = "Jogja",
+                telpon = "01234546789"
+            )
+        )
+    }
 }
