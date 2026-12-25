@@ -88,6 +88,7 @@ fun DetailSiswaScreen(
                     navigateBack()
                 }
             },
+            retryAction = viewModel::getSatuSiswa,
             modifier = Modifier
                 .padding(innerPadding)
                 .verticalScroll(rememberScrollState())
@@ -99,6 +100,7 @@ fun DetailSiswaScreen(
 private fun BodyDetailDataSiswa(
     statusUIDetail: StatusUIDetail,
     onDelete: () -> Unit,
+    retryAction: () -> Unit,
     modifier: Modifier = Modifier
 ) {
     Column(
@@ -108,11 +110,15 @@ private fun BodyDetailDataSiswa(
         var deleteConfirmationRequired by rememberSaveable { mutableStateOf(false) }
 
         when (statusUIDetail) {
+            is StatusUIDetail.Loading -> LoadingScreen(modifier = Modifier.fillMaxWidth())
             is StatusUIDetail.Success -> DetailDataSiswa(
                 siswa = statusUIDetail.satusiswa,
                 modifier = Modifier.fillMaxWidth()
             )
-            else -> {}
+            is StatusUIDetail.Error -> ErrorScreen(
+                retryAction = retryAction,
+                modifier = Modifier.fillMaxWidth()
+            )
         }
 
         OutlinedButton(
